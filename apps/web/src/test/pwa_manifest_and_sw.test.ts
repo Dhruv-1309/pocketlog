@@ -15,7 +15,7 @@ describe('PWA Web App Manifest & Service Worker (PERF-9, PERF-14)', () => {
   it('manifest contains required PWA metadata according to W3C spec', () => {
     const manifest = JSON.parse(manifestRaw);
 
-    expect(manifest.name).toBe('PocketLog — Track daily. Spend clearly.');
+    expect(manifest.name).toBe('PocketLog — Every rupee, accounted for.');
     expect(manifest.short_name).toBe('PocketLog');
     expect(manifest.start_url).toBe('/');
     expect(manifest.scope).toBe('/');

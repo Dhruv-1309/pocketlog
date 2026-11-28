@@ -162,21 +162,36 @@ describe('Authentication & Identity Middleware (BE-1.1, BE-1.2)', () => {
 
     it('does not allow wildcard Vercel preview subdomains in CORS while allowing scoped project deployments', async () => {
       const originalEnv = config.nodeEnv;
+      const originalOrigins = [...config.allowedOrigins];
+      const originalPatterns = [...config.allowedOriginPatterns];
       config.nodeEnv = 'production';
+      config.allowedOrigins = ['https://pocketlog.vercel.app'];
+      config.allowedOriginPatterns = [
+        /^https:\/\/pocketlog(?:-[a-z0-9-]+)?-b-dhruvs-projects\.vercel\.app$/,
+      ];
       try {
         const evilRes = await request(app)
           .get('/healthz')
-          .set('Origin', 'https://digital-spending-tracker-evil.vercel.app');
+          .set('Origin', 'https://pocketlog-evil.vercel.app');
         expect(evilRes.headers['access-control-allow-origin']).toBeUndefined();
+
+        const prodRes = await request(app)
+          .get('/healthz')
+          .set('Origin', 'https://pocketlog.vercel.app');
+        expect(prodRes.headers['access-control-allow-origin']).toBe(
+          'https://pocketlog.vercel.app',
+        );
 
         const scopedRes = await request(app)
           .get('/healthz')
-          .set('Origin', 'https://digital-spending-tracker-git-master-b-dhruvs-projects.vercel.app');
+          .set('Origin', 'https://pocketlog-git-main-b-dhruvs-projects.vercel.app');
         expect(scopedRes.headers['access-control-allow-origin']).toBe(
-          'https://digital-spending-tracker-git-master-b-dhruvs-projects.vercel.app',
+          'https://pocketlog-git-main-b-dhruvs-projects.vercel.app',
         );
       } finally {
         config.nodeEnv = originalEnv;
+        config.allowedOrigins = originalOrigins;
+        config.allowedOriginPatterns = originalPatterns;
       }
     });
 

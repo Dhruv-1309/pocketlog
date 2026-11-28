@@ -14,6 +14,7 @@ export interface ApiConfig {
   nodeEnv: string;
   databaseUrl: string;
   allowedOrigins: string[];
+  allowedOriginPatterns: RegExp[];
   dbPool: ConnectionPoolConfig;
   tombstoneRetentionDays: number;
   shutdownTimeoutMs: number;
@@ -65,14 +66,42 @@ const dbPoolConfig: ConnectionPoolConfig = {
   statementTimeoutMs: parseInt(process.env.DB_STATEMENT_TIMEOUT_MS || '15000', 10),
 };
 
+function parseAllowedOrigins(raw?: string): string[] {
+  if (!raw) return [];
+  return raw
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+}
+
+function parseAllowedOriginPatterns(raw?: string): RegExp[] {
+  if (!raw) return [];
+  const patterns: RegExp[] = [];
+  for (const part of raw.split(',')) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    try {
+      patterns.push(new RegExp(trimmed));
+    } catch {
+      // Ignore malformed regex entries rather than crashing startup
+    }
+  }
+  return patterns;
+}
+
+const nodeEnv = process.env.NODE_ENV || 'development';
+const rawDatabaseUrl =
+  process.env.DATABASE_URL ||
+  (nodeEnv === 'production'
+    ? ''
+    : 'postgresql://pocketlog:pocketlog_dev_password@127.0.0.1:5432/pocketlog_dev?schema=public');
+
 export const config: ApiConfig = {
   port: parseInt(process.env.PORT || '4000', 10),
-  nodeEnv: process.env.NODE_ENV || 'development',
-  databaseUrl: buildDatabaseUrl(
-    process.env.DATABASE_URL || 'postgresql://moneytracker:moneytracker_dev_password@localhost:5432/moneytracker_dev?schema=public',
-    dbPoolConfig,
-  ),
-  allowedOrigins: (process.env.ALLOWED_ORIGINS || 'http://localhost:5173,http://localhost:4173,http://127.0.0.1:5173,https://digital-spending-tracker.vercel.app').split(',').map((o) => o.trim()),
+  nodeEnv,
+  databaseUrl: buildDatabaseUrl(rawDatabaseUrl, dbPoolConfig),
+  allowedOrigins: parseAllowedOrigins(process.env.ALLOWED_ORIGINS),
+  allowedOriginPatterns: parseAllowedOriginPatterns(process.env.ALLOWED_ORIGIN_PATTERNS),
   dbPool: dbPoolConfig,
   tombstoneRetentionDays: parseInt(process.env.TOMBSTONE_RETENTION_DAYS || '90', 10),
   shutdownTimeoutMs: parseInt(process.env.SHUTDOWN_TIMEOUT_MS || '10000', 10),

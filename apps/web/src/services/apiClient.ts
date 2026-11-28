@@ -1,5 +1,5 @@
 import { getFirebaseAuth } from './firebase.js';
-import { rupeesToPaise, paiseToRupees } from '@moneytracker/shared';
+import { rupeesToPaise, paiseToRupees } from '@pocketlog/shared';
 import { logger } from '../lib/logger.js';
 import type {
   Transaction,
@@ -8,9 +8,21 @@ import type {
   BudgetGoal,
 } from '../types/index.js';
 
-const API_BASE_URL =
-  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) ||
-  'http://localhost:4000/api/v1';
+export function getApiBaseUrl(): string {
+  const configured =
+    typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL
+      ? String(import.meta.env.VITE_API_URL).trim().replace(/\/+$/, '')
+      : '';
+  if (configured) {
+    return configured;
+  }
+  if (typeof import.meta !== 'undefined' && import.meta.env?.PROD) {
+    logger.error('VITE_API_URL is not configured for production build');
+  }
+  return '/api/v1';
+}
+
+const API_BASE_URL = getApiBaseUrl();
 
 export class ApiError extends Error {
   statusCode: number;

@@ -286,7 +286,7 @@ export function renderWeeklyDigestHtml(
           </td>
           <td style="vertical-align: middle;">
             <h1 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.5px; color: #FAF9F6;">PocketLog</h1>
-            <p style="margin: 2px 0 0 0; font-size: 13px; color: #B9C4BB;">Track daily. Spend clearly. &bull; ${escapeHtml(digest.startDate)} to ${escapeHtml(digest.endDate)}</p>
+            <p style="margin: 2px 0 0 0; font-size: 13px; color: #B9C4BB;">Every rupee, accounted for. &bull; ${escapeHtml(digest.startDate)} to ${escapeHtml(digest.endDate)}</p>
           </td>
         </tr>
       </table>

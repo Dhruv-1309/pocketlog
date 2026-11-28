@@ -6,7 +6,7 @@ import { exportTransactionsJson } from '../../lib/transactions';
 import { importBackupFromJson } from '../../lib/transactions';
 import { getLocalDateString } from '../../lib/formatters';
 import { toUserFriendlyError } from '../../lib/errorMessages';
-import { encryptBackup, decryptBackup } from '@moneytracker/shared';
+import { encryptBackup, decryptBackup } from '@pocketlog/shared';
 import type { Transaction, AutopayPlan, BudgetGoal } from '../../types';
 import { Button, TextInput, SegmentedControl } from '../ui';
 import {

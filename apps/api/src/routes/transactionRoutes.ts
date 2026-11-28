@@ -9,7 +9,7 @@ import {
   TransactionQuerySchema,
   ImportBatchSchema,
   BatchUndoSchema,
-} from '@moneytracker/shared';
+} from '@pocketlog/shared';
 import { importExportRateLimiter } from '../middleware/rateLimiter.js';
 
 const IdParamSchema = z.object({

@@ -3,7 +3,7 @@ import { userRepository } from '../repositories/userRepository.js';
 import { deleteFirebaseUser, revokeFirebaseUserTokens } from '../services/firebaseAuth.js';
 import { authMiddleware } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
-import { UpdateProfileSchema } from '@moneytracker/shared';
+import { UpdateProfileSchema } from '@pocketlog/shared';
 import { accountDeletionRateLimiter } from '../middleware/rateLimiter.js';
 import { AppError } from '../middleware/errorHandler.js';
 

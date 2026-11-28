@@ -4,4 +4,4 @@ export {
   formatDateDisplay,
   formatCalendarDate,
   getLocalDateString,
-} from '@moneytracker/shared';
+} from '@pocketlog/shared';

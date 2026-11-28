@@ -36,6 +36,7 @@ describe('Protected Route Deep-Linking & Post-Login Redirect (AUTH-12)', () => {
       expect(resolveAppRoute('/', '#autopay')).toBeNull();
       expect(resolveAppRoute('/login', '')).toBeNull();
       expect(resolveAppRoute('/signin', '')).toBeNull();
+      expect(resolveAppRoute('/settings', '')).toBeNull();
     });
 
     it('returns "not-found" for truly unknown non-app paths', () => {

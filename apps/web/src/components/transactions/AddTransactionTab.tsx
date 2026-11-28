@@ -14,7 +14,7 @@ import { getAllCategories, CATEGORY_ALIASES } from '../../lib/categories';
 import { validateTransactionForm } from '../../lib/validation';
 import { toUserFriendlyError } from '../../lib/errorMessages';
 import { logger } from '../../lib/logger';
-import { containsMathExpression, evaluateMathExpression, getLocalDateString } from '@moneytracker/shared';
+import { containsMathExpression, evaluateMathExpression, getLocalDateString } from '@pocketlog/shared';
 import type { TransactionType, PaymentMethod } from '../../types';
 
 const PAYMENT_METHODS: { value: PaymentMethod; label: string }[] = [

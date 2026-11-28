@@ -15,7 +15,7 @@ import { getAllCategories } from '../../lib/categories';
 import { validateTransactionForm } from '../../lib/validation';
 import { toUserFriendlyError } from '../../lib/errorMessages';
 import { logger } from '../../lib/logger';
-import { containsMathExpression, evaluateMathExpression, getLocalDateString } from '@moneytracker/shared';
+import { containsMathExpression, evaluateMathExpression, getLocalDateString } from '@pocketlog/shared';
 import { EASING } from '../../ui/motion';
 import type { Transaction, TransactionType, PaymentMethod } from '../../types';
 

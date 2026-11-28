@@ -1,7 +1,7 @@
 import { useState, useEffect, useLayoutEffect, lazy, Suspense } from 'react';
 import { useAuth } from '../../hooks/useAuth';
 import { useTracker } from '../../hooks/useTracker';
-import { getTabFromRoute, isLoginRoute, isSafeRelativeRedirect, isValidNavTab, navigateTo } from '../../lib/routes';
+import { getTabFromRoute, isLoginRoute, isSafeRelativeRedirect, isSettingsRoute, isValidNavTab, navigateTo } from '../../lib/routes';
 import { ToastContainer } from '../common/ToastContainer';
 import { ConfirmModal } from '../common/ConfirmModal';
 import { AuthModal } from '../auth/AuthModal';
@@ -66,9 +66,12 @@ export function AppLayout() {
     const hasRedirectParam = searchParams.has('redirect');
 
     let storedTab: ReturnType<typeof getTabFromRoute> = null;
+    let storedSettings = false;
     try {
       const stored = sessionStorage.getItem('post_login_redirect');
-      if (stored && isValidNavTab(stored)) {
+      if (stored === 'settings') {
+        storedSettings = true;
+      } else if (stored && isValidNavTab(stored)) {
         storedTab = stored;
       }
       if (stored !== null) {
@@ -76,6 +79,14 @@ export function AppLayout() {
       }
     } catch {
       // ignore sessionStorage error
+    }
+
+    if (storedSettings || isSettingsRoute(pathname, hash, search)) {
+      setIsProfileOpen(true);
+      if (onLoginUrl || hasRedirectParam || pathname !== '/settings') {
+        navigateTo('/settings', { replace: true });
+      }
+      return;
     }
 
     const tabFromUrl = getTabFromRoute(pathname, hash, search);
@@ -137,6 +148,22 @@ export function AppLayout() {
   // Protected route deep-linking: preserve intended route on sign-out and reflect redirect param (AUTH-12)
   useEffect(() => {
     if (!user && typeof window !== 'undefined') {
+      if (isSettingsRoute(window.location.pathname, window.location.hash, window.location.search)) {
+        try {
+          sessionStorage.setItem('post_login_redirect', 'settings');
+        } catch {
+          // ignore session quota error
+        }
+        const searchParams = new URLSearchParams(window.location.search);
+        if (!searchParams.get('redirect')) {
+          try {
+            window.history.replaceState({}, '', '/?redirect=/settings');
+          } catch {
+            // ignore pushState error
+          }
+        }
+        return;
+      }
       const targetTab = getTabFromRoute(window.location.pathname, window.location.hash, window.location.search);
       if (targetTab && targetTab !== 'dashboard') {
         try {
@@ -181,7 +208,12 @@ export function AppLayout() {
 
           <ProfileModal
             isOpen={isProfileOpen}
-            onClose={() => setIsProfileOpen(false)}
+            onClose={() => {
+              setIsProfileOpen(false);
+              if (typeof window !== 'undefined' && window.location.pathname === '/settings') {
+                navigateTo('/', { replace: true });
+              }
+            }}
           />
 
           <OnboardingModal

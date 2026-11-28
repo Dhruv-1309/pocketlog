@@ -3,7 +3,7 @@ import {
   autopayRepository,
   type CreateAutopayRepoInput,
 } from '../repositories/autopayRepository.js';
-import { getClampedDueDay } from '@moneytracker/shared';
+import { getClampedDueDay } from '@pocketlog/shared';
 import { logger } from '../utils/logger.js';
 
 export class AutopayService {

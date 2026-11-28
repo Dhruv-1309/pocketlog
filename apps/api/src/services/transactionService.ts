@@ -6,7 +6,7 @@ import {
 import {
   exportTransactionsCsv,
   exportTransactionsJson,
-} from '@moneytracker/shared';
+} from '@pocketlog/shared';
 import { autopayRepository } from '../repositories/autopayRepository.js';
 import { budgetRepository } from '../repositories/budgetRepository.js';
 

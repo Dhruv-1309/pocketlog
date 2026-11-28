@@ -4,7 +4,7 @@ import { m } from 'motion/react';
 import { EASING } from '../../ui/motion';
 import { Button } from '../ui';
 import { CalculatorIcon, XIcon, CheckIcon } from '../icons';
-import type { CalculationBreakdown } from '@moneytracker/shared';
+import type { CalculationBreakdown } from '@pocketlog/shared';
 
 export interface CalculationBreakdownModalProps {
   isOpen: boolean;

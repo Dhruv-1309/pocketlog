@@ -3,7 +3,7 @@ import { XIcon, PlusIcon, TrashIcon, CheckCircleIcon, ClockIcon } from '../icons
 import { Button } from '../ui/Button';
 import { TextInput } from '../ui/TextInput';
 import { formatCurrency } from '../../lib/formatters';
-import { calculateSavingsGoalPlan, type SavingsGoalPlan } from '@moneytracker/shared';
+import { calculateSavingsGoalPlan, type SavingsGoalPlan } from '@pocketlog/shared';
 
 export interface SavingsGoalsModalProps {
   isOpen: boolean;

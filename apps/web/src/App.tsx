@@ -57,7 +57,7 @@ function AppContent() {
     if (typeof document === 'undefined') return;
     switch (route) {
       case 'landing':
-        document.title = 'PocketLog — Track daily. Spend clearly.';
+        document.title = 'PocketLog — Every rupee, accounted for.';
         break;
       case 'terms':
         document.title = 'Terms and Conditions — PocketLog';

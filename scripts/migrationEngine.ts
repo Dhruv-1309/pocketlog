@@ -1,5 +1,5 @@
 import { PrismaClient, type PayMethod, type TxnType, type AnomalyState } from '@prisma/client';
-import { rupeesToPaise } from '@moneytracker/shared';
+import { rupeesToPaise } from '@pocketlog/shared';
 import { randomUUID } from 'node:crypto';
 
 export interface FirestoreUserData {

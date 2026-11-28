@@ -3,7 +3,7 @@ import type { UserProfile } from '../types';
 import { AuthContext } from './authContextDef';
 import { logger } from '../lib/logger';
 import { navigateTo } from '../lib/routes';
-import { verifyTotpCode } from '@moneytracker/shared';
+import { verifyTotpCode } from '@pocketlog/shared';
 import {
   SESSION_EXPIRED_MESSAGE,
   clearSessionExpiredNotice as clearStoredSessionExpiredNotice,

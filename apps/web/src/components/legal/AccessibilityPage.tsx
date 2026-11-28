@@ -81,7 +81,7 @@ export function AccessibilityPage({ onBack }: AccessibilityPageProps) {
         </p>
         <div className="p-3.5 rounded-card border border-line bg-surface-2/40 text-xs text-ink-2 space-y-1">
           <p><strong>Email:</strong> accessibility@pocketlog.app</p>
-          <p><strong>GitHub Issues:</strong> https://github.com/pocketlog/pocketlog/issues</p>
+          <p><strong>GitHub Issues:</strong> https://github.com/Dhruv-1309/pocketlog/issues</p>
           <p className="text-ink-3 pt-1">We aim to respond to accessibility inquiries within 3 business days.</p>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import React, { forwardRef, useMemo } from 'react';
 import { formatIndianGrouping, parseIndianGrouping } from './formatIndianGrouping';
-import { containsMathExpression, evaluateMathExpression } from '@moneytracker/shared';
+import { containsMathExpression, evaluateMathExpression } from '@pocketlog/shared';
 
 export interface AmountInputProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'size'> {

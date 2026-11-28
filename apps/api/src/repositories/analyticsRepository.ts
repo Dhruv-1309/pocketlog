@@ -7,7 +7,7 @@ import {
   type AnalyticsPeriod,
   type BudgetStatus,
   type DayOfWeekData,
-} from '@moneytracker/shared';
+} from '@pocketlog/shared';
 
 export class AnalyticsRepository {
   async getDashboardSummary(userId: string, refDate: Date = new Date()): Promise<{

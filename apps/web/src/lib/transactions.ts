@@ -4,7 +4,7 @@ import type {
   BudgetGoal,
   TransactionSortOption,
 } from '../types';
-import { computeSha256Hex } from '@moneytracker/shared';
+import { computeSha256Hex } from '@pocketlog/shared';
 import { logger } from './logger';
 
 const MAX_CSV_RECORDS = 25_000;

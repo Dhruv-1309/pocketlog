@@ -3,7 +3,7 @@ import { XIcon, PlusIcon, TrashIcon, AlertTriangleIcon, CheckCircleIcon } from '
 import { Button } from '../ui/Button';
 import { TextInput } from '../ui/TextInput';
 import { formatCurrency } from '../../lib/formatters';
-import { evaluateCategoryBudget, type CategoryBudgetEvaluation } from '@moneytracker/shared';
+import { evaluateCategoryBudget, type CategoryBudgetEvaluation } from '@pocketlog/shared';
 import type { Transaction } from '../../types';
 
 export interface CategoryBudgetModalProps {

@@ -1,5 +1,5 @@
 {
-  "name": "@moneytracker/web",
+  "name": "@pocketlog/web",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -14,7 +14,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@moneytracker/shared": "*",
+    "@pocketlog/shared": "*",
     "chart.js": "^4.5.1",
     "firebase": "^13.0.0",
     "motion": "^14.9.0",

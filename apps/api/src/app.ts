@@ -64,12 +64,10 @@ export function createApp() {
   app.use(
     cors({
       origin: (origin, callback) => {
-        const vercelProjectOriginRegex =
-          /^https:\/\/digital-spending-tracker(?:-[a-z0-9-]+)?-b-dhruvs-projects\.vercel\.app$/;
         if (
           !origin ||
           config.allowedOrigins.includes(origin) ||
-          vercelProjectOriginRegex.test(origin) ||
+          config.allowedOriginPatterns.some((pattern) => pattern.test(origin)) ||
           config.nodeEnv === 'development' ||
           config.nodeEnv === 'test'
         ) {

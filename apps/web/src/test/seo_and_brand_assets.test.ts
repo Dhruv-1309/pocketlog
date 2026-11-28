@@ -3,7 +3,7 @@ import indexHtml from '../../index.html?raw';
 
 describe('SEO, Canonical URLs, and Social Previews (WEB-9)', () => {
   it('defines page title and meta description for SEO', () => {
-    expect(indexHtml).toContain('<title>PocketLog — Track daily. Spend clearly.</title>');
+    expect(indexHtml).toContain('<title>PocketLog — Every rupee, accounted for.</title>');
     expect(indexHtml).toContain('<meta name="description"');
     expect(indexHtml).toContain('content="PocketLog is an owned, integer-precise personal finance engine engineered for privacy.');
   });
@@ -15,7 +15,7 @@ describe('SEO, Canonical URLs, and Social Previews (WEB-9)', () => {
   it('declares Open Graph tags for rich previews across platforms', () => {
     expect(indexHtml).toContain('<meta property="og:type" content="website" />');
     expect(indexHtml).toContain('<meta property="og:url" content="https://pocketlog.app/" />');
-    expect(indexHtml).toContain('<meta property="og:title" content="PocketLog — Track daily. Spend clearly." />');
+    expect(indexHtml).toContain('<meta property="og:title" content="PocketLog — Every rupee, accounted for." />');
     expect(indexHtml).toContain('<meta property="og:description"');
     expect(indexHtml).toContain('<meta property="og:image" content="https://pocketlog.app/og-image.png" />');
     expect(indexHtml).toContain('<meta property="og:site_name" content="PocketLog" />');
@@ -24,7 +24,7 @@ describe('SEO, Canonical URLs, and Social Previews (WEB-9)', () => {
   it('declares Twitter summary_large_image card tags', () => {
     expect(indexHtml).toContain('<meta name="twitter:card" content="summary_large_image" />');
     expect(indexHtml).toContain('<meta name="twitter:url" content="https://pocketlog.app/" />');
-    expect(indexHtml).toContain('<meta name="twitter:title" content="PocketLog — Track daily. Spend clearly." />');
+    expect(indexHtml).toContain('<meta name="twitter:title" content="PocketLog — Every rupee, accounted for." />');
     expect(indexHtml).toContain('<meta name="twitter:description"');
     expect(indexHtml).toContain('<meta name="twitter:image" content="https://pocketlog.app/og-image.png" />');
   });

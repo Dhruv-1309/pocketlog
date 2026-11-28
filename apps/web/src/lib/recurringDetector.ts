@@ -8,7 +8,7 @@ import {
   type RecurringDetectionResult,
   type TransactionLike,
   type AutopayLike,
-} from '@moneytracker/shared';
+} from '@pocketlog/shared';
 
 export {
   detectRecurringCharges,

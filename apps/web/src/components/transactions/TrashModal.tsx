@@ -4,7 +4,7 @@ import { EASING } from '../../ui/motion';
 import { useToast } from '../../hooks/useToast';
 import { useConfirm } from '../../hooks/useConfirm';
 import { formatCurrency } from '../../lib/formatters';
-import { calculateTrashDaysRemaining } from '@moneytracker/shared';
+import { calculateTrashDaysRemaining } from '@pocketlog/shared';
 import type { Transaction } from '../../types';
 import { Button, Badge } from '../ui';
 import {

@@ -154,7 +154,7 @@ describe('Phase 3: AppShell & Navigation', () => {
 
       // Logo and brand text
       expect(screen.getByText('PocketLog')).toBeInTheDocument();
-      expect(screen.getByText('Track daily. Spend clearly.')).toBeInTheDocument();
+      expect(screen.getByText('Every rupee, accounted for.')).toBeInTheDocument();
 
       // Nav items in desktop rail: Dashboard, Transactions, Autopay, Analytics
       const desktopNav = screen.getByRole('navigation', { name: /Desktop Navigation/i });

@@ -22,7 +22,7 @@ import { DEFAULT_CATEGORIES } from '../lib/categories.js';
 import { toUserFriendlyError } from '../lib/errorMessages.js';
 import { logger } from '../lib/logger.js';
 import { getTabFromRoute, resolveAppRoute } from '../lib/routes.js';
-import { rupeesToPaise } from '@moneytracker/shared';
+import { rupeesToPaise } from '@pocketlog/shared';
 import { generateSampleData } from '../lib/sampleData.js';
 import {
   getOfflineTrash,

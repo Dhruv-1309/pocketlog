@@ -176,7 +176,7 @@ describe('Legal & Signup Protection Specifications', () => {
 
       const footer = screen.getByRole('contentinfo', { name: /Website Footer/i });
       expect(footer).toBeInTheDocument();
-      expect(footer).toHaveTextContent(/PocketLog · Track daily\. Spend clearly\./i);
+      expect(footer).toHaveTextContent(/PocketLog · Every rupee, accounted for\./i);
       expect(footer).toHaveTextContent(/About & Features/i);
       expect(footer).toHaveTextContent(/Terms and Conditions/i);
       expect(footer).toHaveTextContent(/Privacy Policy/i);

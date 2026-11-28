@@ -111,4 +111,4 @@ export {
   type SafeToSpendResult,
   type SafeToSpendAutopayItem,
   type SafeToSpendTransactionItem,
-} from '@moneytracker/shared';
+} from '@pocketlog/shared';

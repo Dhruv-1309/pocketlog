@@ -11,7 +11,7 @@ import {
   generateExplainableInsights,
   type CalculationBreakdown,
   type MonthEndProjectionResult,
-} from '@moneytracker/shared';
+} from '@pocketlog/shared';
 import { CalculationBreakdownModal } from './CalculationBreakdownModal';
 
 function formatInrPaise(amount: number): string {

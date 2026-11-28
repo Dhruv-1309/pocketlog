@@ -18,7 +18,7 @@ import {
   type User,
 } from 'firebase/auth';
 import { getFirebaseAuth } from './firebase';
-import { apiClient } from './apiClient';
+import { apiClient, getApiBaseUrl } from './apiClient';
 import { syncQueue } from './syncQueue';
 import { toUserFriendlyError } from '../lib/errorMessages';
 import { logger } from '../lib/logger';
@@ -104,9 +104,7 @@ export async function signUpWithEmail(
 
   // Pre-flight spam protection & rate limiting check on backend POST /auth/register
   try {
-    const apiBase =
-      (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) ||
-      'http://localhost:4000/api/v1';
+    const apiBase = getApiBaseUrl();
     const baseUrl = apiBase.replace(/\/api\/v1\/?$/, '');
     const registerUrl = `${baseUrl}/auth/register`;
 

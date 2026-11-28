@@ -33,7 +33,7 @@ jobs:
         run: npm ci
 
       - name: Generate Prisma Client
-        run: npm --workspace=@moneytracker/api run prisma:generate
+        run: npm --workspace=@pocketlog/api run prisma:generate
 
       - name: ESLint Check
         run: npm run lint
@@ -58,7 +58,7 @@ jobs:
         run: npm ci
 
       - name: Generate Prisma Client
-        run: npm --workspace=@moneytracker/api run prisma:generate
+        run: npm --workspace=@pocketlog/api run prisma:generate
 
       - name: Run Test Suites across Workspaces
         run: npm test
@@ -86,7 +86,7 @@ jobs:
         run: npm ci
 
       - name: Generate Prisma Client
-        run: npm --workspace=@moneytracker/api run prisma:generate
+        run: npm --workspace=@pocketlog/api run prisma:generate
 
       - name: Build All Workspaces
         run: npm run build

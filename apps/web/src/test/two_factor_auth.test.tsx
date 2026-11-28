@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { TwoFactorModal } from '../components/profile/TwoFactorModal';
-import { generateTotpCode } from '@moneytracker/shared';
+import { generateTotpCode } from '@pocketlog/shared';
 
 describe('Two-Factor Authentication (AUTH-14)', () => {
   const testEmail = 'alice@example.com';

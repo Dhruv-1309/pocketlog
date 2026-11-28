@@ -3,9 +3,9 @@ import {
   DEFAULT_BANK_TEMPLATES,
   type MerchantRule,
   type BankTemplate,
-} from '@moneytracker/shared';
+} from '@pocketlog/shared';
 
-export * from '@moneytracker/shared';
+export * from '@pocketlog/shared';
 
 const STORAGE_KEY_TEMPLATES = 'moneytracker_bank_templates_v1';
 const STORAGE_KEY_RULES = 'moneytracker_merchant_rules_v1';

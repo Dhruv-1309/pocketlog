@@ -418,7 +418,7 @@ export function AppShell({ children, onOpenProfile, defaultSidebarCollapsed }: A
                     PocketLog
                   </span>
                   <span className="text-[11px] text-[var(--auth-brand-ink-muted)] block leading-tight truncate">
-                    Track daily. Spend clearly.
+                    Every rupee, accounted for.
                   </span>
                 </div>
               </div>
@@ -739,7 +739,7 @@ export function AppShell({ children, onOpenProfile, defaultSidebarCollapsed }: A
                       PocketLog
                     </span>
                     <span className="text-xs text-[var(--auth-brand-ink-muted)] block leading-tight truncate">
-                      Track daily. Spend clearly.
+                      Every rupee, accounted for.
                     </span>
                   </div>
                 </div>
@@ -909,7 +909,7 @@ export function AppShell({ children, onOpenProfile, defaultSidebarCollapsed }: A
             className="mt-12 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-3"
           >
             <div>
-              <span>PocketLog &middot; Track daily. Spend clearly.</span>
+              <span>PocketLog &middot; Every rupee, accounted for.</span>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
               <a

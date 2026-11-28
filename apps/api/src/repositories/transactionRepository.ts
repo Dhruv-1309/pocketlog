@@ -1,6 +1,6 @@
 import { prisma } from '../db/prisma.js';
 import { Prisma, type Transaction, type TxnType, type PayMethod, type AnomalyState } from '@prisma/client';
-import { calculateZScore, computeImportHash } from '@moneytracker/shared';
+import { calculateZScore, computeImportHash } from '@pocketlog/shared';
 import { AppError } from '../middleware/errorHandler.js';
 
 export interface CreateTransactionRepoInput {

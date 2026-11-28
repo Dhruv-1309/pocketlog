@@ -1,8 +1,8 @@
-# Render Blueprint for MoneyTracker (Full-Stack Deployment)
+# Render Blueprint for PocketLog (Full-Stack Deployment)
 # Deploys managed PostgreSQL and containerized Express API
 services:
   - type: web
-    name: moneytracker-api
+    name: pocketlog-api
     runtime: docker
     dockerfilePath: apps/api/Dockerfile
     plan: free
@@ -15,22 +15,26 @@ services:
         value: 4000
       - key: DATABASE_URL
         fromDatabase:
-          name: moneytracker-db
+          name: pocketlog-db
           property: connectionString
       - key: ALLOWED_ORIGINS
-        value: https://digital-spending-tracker.vercel.app,http://localhost:5173
+        sync: false
+      - key: ALLOWED_ORIGIN_PATTERNS
+        sync: false
       - key: FIREBASE_PROJECT_ID
-        value: money-spending-tracker
+        sync: false
       - key: FIREBASE_CLIENT_EMAIL
         sync: false
       - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: TURNSTILE_SECRET_KEY
         sync: false
       - key: RESEND_API_KEY
         sync: false
 
 databases:
-  - name: moneytracker-db
-    databaseName: moneytracker
-    user: moneytracker
+  - name: pocketlog-db
+    databaseName: pocketlog
+    user: pocketlog
     plan: free
     region: oregon

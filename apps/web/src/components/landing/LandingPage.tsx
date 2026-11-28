@@ -116,7 +116,7 @@ export function LandingPage({ onGetStarted, onNavigateLegal }: LandingPageProps)
                 PocketLog
               </span>
               <span className="text-[10px] uppercase tracking-wider font-semibold text-accent block mt-0.5">
-                Track daily. Spend clearly.
+                Every rupee, accounted for.
               </span>
             </div>
           </div>

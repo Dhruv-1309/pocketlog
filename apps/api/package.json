@@ -1,12 +1,12 @@
 {
-  "name": "@moneytracker/api",
+  "name": "@pocketlog/api",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "main": "./src/server.ts",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc -b",
+    "build": "prisma generate && tsc -b",
     "lint": "tsc --noEmit",
     "start": "node dist/server.js",
     "prisma:generate": "prisma generate",
@@ -16,7 +16,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@moneytracker/shared": "*",
+    "@pocketlog/shared": "*",
     "@prisma/client": "6.4.0",
     "compression": "^1.8.2",
     "cors": "^2.8.5",

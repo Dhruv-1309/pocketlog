@@ -22,28 +22,28 @@ function getFirebaseConfig() {
 
   return {
     apiKey:
-      windowConfig.firebaseApiKey ||
       (env.VITE_FIREBASE_API_KEY as string) ||
+      windowConfig.firebaseApiKey ||
       'AIzaSyCqRDG0wdaBrmIHZwIg8Y7Pgd4BIp2wj8U',
     authDomain:
-      windowConfig.firebaseAuthDomain ||
       (env.VITE_FIREBASE_AUTH_DOMAIN as string) ||
+      windowConfig.firebaseAuthDomain ||
       'money-spending-tracker.firebaseapp.com',
     projectId:
-      windowConfig.firebaseProjectId ||
       (env.VITE_FIREBASE_PROJECT_ID as string) ||
+      windowConfig.firebaseProjectId ||
       'money-spending-tracker',
     storageBucket:
-      windowConfig.firebaseStorageBucket ||
       (env.VITE_FIREBASE_STORAGE_BUCKET as string) ||
+      windowConfig.firebaseStorageBucket ||
       'money-spending-tracker.firebasestorage.app',
     messagingSenderId:
-      windowConfig.firebaseMessagingSenderId ||
       (env.VITE_FIREBASE_MESSAGING_SENDER_ID as string) ||
+      windowConfig.firebaseMessagingSenderId ||
       '259178922510',
     appId:
-      windowConfig.firebaseAppId ||
       (env.VITE_FIREBASE_APP_ID as string) ||
+      windowConfig.firebaseAppId ||
       '1:259178922510:web:8c03f50cc2a8c40abc325f',
   };
 }

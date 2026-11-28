@@ -1,5 +1,5 @@
 {
-  "name": "moneytracker-monorepo",
+  "name": "pocketlog",
   "private": true,
   "workspaces": [
     "apps/*",
@@ -8,11 +8,11 @@
   "scripts": {
     "dev:web": "npm --workspace=apps/web run dev",
     "dev:api": "npm --workspace=apps/api run dev",
-    "build": "npm --workspace=@moneytracker/shared run build && npm run --workspaces --if-present build",
-    "build:analyze": "npm --workspace=@moneytracker/web run build:analyze",
+    "build": "npm --workspace=@pocketlog/shared run build && npm run --workspaces --if-present build",
+    "build:analyze": "npm --workspace=@pocketlog/web run build:analyze",
     "test": "npm run --workspaces --if-present test",
-    "test:a11y": "npm --workspace=@moneytracker/web run test:a11y",
-    "test:coverage": "npm --workspace=@moneytracker/shared run test -- --coverage && npm --workspace=@moneytracker/api run test -- --coverage",
+    "test:a11y": "npm --workspace=@pocketlog/web run test:a11y",
+    "test:coverage": "npm --workspace=@pocketlog/shared run test -- --coverage && npm --workspace=@pocketlog/api run test -- --coverage",
     "test:load": "tsx scripts/load-test.ts",
     "test:e2e": "playwright test",
     "audit:knip": "knip --include files,dependencies",

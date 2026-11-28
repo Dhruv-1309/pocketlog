@@ -5,7 +5,7 @@ import '../../lib/chartConfig';
 import type { Transaction } from '../../types';
 import { formatIndianGrouping } from '../ui/formatIndianGrouping';
 import { useChartTheme, cleanupChartTooltips } from '../../ui/chartTheme';
-import { formatCalendarDate, getLocalDateString } from '@moneytracker/shared';
+import { formatCalendarDate, getLocalDateString } from '@pocketlog/shared';
 
 export interface WeeklyActivityChartProps {
   transactions: Transaction[];

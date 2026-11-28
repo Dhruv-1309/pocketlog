@@ -4,7 +4,7 @@ import { EASING } from '../../ui/motion';
 import { TrackerContext } from '../../context/trackerContextDef';
 import { useToast } from '../../hooks/useToast';
 import { useConfirm } from '../../hooks/useConfirm';
-import { DEFAULT_CATEGORIES } from '@moneytracker/shared';
+import { DEFAULT_CATEGORIES } from '@pocketlog/shared';
 import type { TransactionType } from '../../types';
 import { Button, TextInput, SegmentedControl } from '../ui';
 import {

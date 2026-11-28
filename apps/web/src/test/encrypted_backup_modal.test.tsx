@@ -4,7 +4,7 @@ import '@testing-library/jest-dom/vitest';
 import { EncryptedBackupModal } from '../components/transactions/EncryptedBackupModal';
 import { ToastContext } from '../context/toastContextDef';
 import type { Transaction, AutopayPlan, BudgetGoal } from '../types';
-import { encryptBackup } from '@moneytracker/shared';
+import { encryptBackup } from '@pocketlog/shared';
 
 const showToast = vi.fn();
 

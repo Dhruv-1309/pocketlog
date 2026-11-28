@@ -142,7 +142,7 @@ describe('Phase 8: Auth Redesign Screen', () => {
 
       // Brand panel exists
       expect(screen.getByText('PocketLog')).toBeInTheDocument();
-      expect(screen.getAllByText('Track daily. Spend clearly.').length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText('Every rupee, accounted for.').length).toBeGreaterThanOrEqual(1);
       const desktopHiddenBrandHeader = screen.getByAltText('PocketLog').closest('div');
       expect(desktopHiddenBrandHeader).toHaveClass('lg:hidden');
 

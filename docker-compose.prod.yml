@@ -1,32 +1,32 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: moneytracker-postgres
+    container_name: pocketlog-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: moneytracker
-      POSTGRES_USER: moneytracker
-      POSTGRES_PASSWORD: moneytracker_prod_password
+      POSTGRES_DB: pocketlog
+      POSTGRES_USER: pocketlog
+      POSTGRES_PASSWORD: pocketlog_prod_password
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U moneytracker -d moneytracker"]
+      test: ["CMD-SHELL", "pg_isready -U pocketlog -d pocketlog"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
-      - moneytracker-network
+      - pocketlog-network
 
   api:
     build:
       context: .
       dockerfile: Dockerfile.api
-    container_name: moneytracker-api
+    container_name: pocketlog-api
     restart: unless-stopped
     environment:
       NODE_ENV: production
       PORT: 3001
-      DATABASE_URL: postgresql://moneytracker:moneytracker_prod_password@postgres:5432/moneytracker
+      DATABASE_URL: postgresql://pocketlog:pocketlog_prod_password@postgres:5432/pocketlog
       ALLOWED_ORIGINS: http://localhost,http://127.0.0.1
     depends_on:
       postgres:
@@ -34,13 +34,13 @@ services:
     ports:
       - "3001:3001"
     networks:
-      - moneytracker-network
+      - pocketlog-network
 
   web:
     build:
       context: .
       dockerfile: Dockerfile.web
-    container_name: moneytracker-web
+    container_name: pocketlog-web
     restart: unless-stopped
     ports:
       - "80:80"
@@ -48,12 +48,12 @@ services:
       api:
         condition: service_started
     networks:
-      - moneytracker-network
+      - pocketlog-network
 
 volumes:
   postgres_data:
     driver: local
 
 networks:
-  moneytracker-network:
+  pocketlog-network:
     driver: bridge

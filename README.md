@@ -1,4 +1,4 @@
-# Digital Spending Tracker (MoneyTracker)
+# PocketLog
 
 A professional, privacy-first personal finance management platform engineered with an offline-first client architecture, exact integer financial arithmetic, recurring autopay orchestration, and statistical spending anomaly detection.
 
@@ -6,7 +6,7 @@ A professional, privacy-first personal finance management platform engineered wi
 
 ## 1. System Architecture
 
-MoneyTracker is organized as an enterprise-grade TypeScript monorepo utilizing npm workspaces:
+PocketLog is organized as an enterprise-grade TypeScript monorepo utilizing npm workspaces:
 
 ```mermaid
 flowchart TD
@@ -133,8 +133,8 @@ Expenses exceeding 2 standard deviations ($\sigma > 2$) with at least 3 historic
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-username/moneytracker.git
-   cd moneytracker
+   git clone https://github.com/Dhruv-1309/pocketlog.git
+   cd pocketlog
    ```
 
 2. **Install monorepo dependencies:**
@@ -148,10 +148,10 @@ Expenses exceeding 2 standard deviations ($\sigma > 2$) with at least 3 historic
    ```bash
    PORT=4000
    NODE_ENV=development
-   DATABASE_URL="postgresql://user:password@localhost:5432/moneytracker?schema=public"
+   DATABASE_URL="postgresql://user:password@localhost:5432/pocketlog?schema=public"
    FIREBASE_PROJECT_ID="your-firebase-project-id"
-   CORS_ORIGIN="http://localhost:5173"
-   LOG_LEVEL="info"
+   ALLOWED_ORIGINS="http://localhost:5173"
+   TURNSTILE_SECRET_KEY="your-turnstile-secret-key"
    ```
 
    **Frontend (`apps/web/.env`):**
@@ -163,12 +163,13 @@ Expenses exceeding 2 standard deviations ($\sigma > 2$) with at least 3 historic
    VITE_FIREBASE_STORAGE_BUCKET="your-app.appspot.com"
    VITE_FIREBASE_MESSAGING_SENDER_ID="your-sender-id"
    VITE_FIREBASE_APP_ID="your-app-id"
+   VITE_TURNSTILE_SITE_KEY="your-turnstile-site-key"
    ```
 
 4. **Initialize Database:**
    ```bash
-   npm --workspace=@moneytracker/api run prisma:generate
-   npm --workspace=@moneytracker/api run prisma:migrate
+   npm --workspace=@pocketlog/api run prisma:generate
+   npm --workspace=@pocketlog/api run prisma:migrate
    ```
 
 5. **Start Development Servers:**

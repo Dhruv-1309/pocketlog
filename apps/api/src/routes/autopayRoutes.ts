@@ -7,7 +7,7 @@ import {
   CreateAutopaySchema,
   UpdateAutopaySchema,
   AutopayQuerySchema,
-} from '@moneytracker/shared';
+} from '@pocketlog/shared';
 
 const IdParamSchema = z.object({
   id: z.string().uuid('Invalid autopay ID format'),

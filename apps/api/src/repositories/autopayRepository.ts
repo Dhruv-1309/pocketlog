@@ -1,6 +1,6 @@
 import { prisma } from '../db/prisma.js';
 import type { AutopayPlan, TxnType } from '@prisma/client';
-import { getClampedDueDay } from '@moneytracker/shared';
+import { getClampedDueDay } from '@pocketlog/shared';
 import { AppError } from '../middleware/errorHandler.js';
 
 export interface CreateAutopayRepoInput {

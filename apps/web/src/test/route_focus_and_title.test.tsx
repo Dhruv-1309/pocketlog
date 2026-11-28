@@ -15,7 +15,7 @@ describe('Dynamic document.title & Accessible Route-Change Focus Management (UX-
 
   beforeEach(() => {
     window.history.replaceState({}, '', '/');
-    document.title = 'MoneyTracker';
+    document.title = 'PocketLog';
   });
 
   afterEach(() => {
@@ -222,7 +222,7 @@ describe('Dynamic document.title & Accessible Route-Change Focus Management (UX-
     it('sets document.title for landing page (#landing)', () => {
       window.location.hash = '#landing';
       render(<App />);
-      expect(document.title).toBe('PocketLog — Track daily. Spend clearly.');
+      expect(document.title).toBe('PocketLog — Every rupee, accounted for.');
       window.location.hash = '';
     });
   });

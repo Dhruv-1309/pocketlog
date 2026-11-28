@@ -14,4 +14,4 @@ export {
   type SMAForecastResult,
   type MoneyRunwayResult,
   type DayOfWeekHeatmapResult,
-} from '@moneytracker/shared';
+} from '@pocketlog/shared';

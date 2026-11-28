@@ -13,7 +13,7 @@ import { XIcon } from '../icons';
 import { getAllCategories, CATEGORY_ALIASES } from '../../lib/categories';
 import { validateAutopayForm } from '../../lib/validation';
 import { toUserFriendlyError } from '../../lib/errorMessages';
-import { containsMathExpression, evaluateMathExpression } from '@moneytracker/shared';
+import { containsMathExpression, evaluateMathExpression } from '@pocketlog/shared';
 import { EASING, useReducedMotion } from '../../ui/motion';
 import type { AutopayPlan, TransactionType } from '../../types';
 

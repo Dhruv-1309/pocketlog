@@ -5,4 +5,4 @@ export {
   processScheduledAutopays,
   type AutopayFlows,
   type UpcomingAutopayItem,
-} from '@moneytracker/shared';
+} from '@pocketlog/shared';

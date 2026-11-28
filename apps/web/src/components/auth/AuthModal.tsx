@@ -452,7 +452,7 @@ export function AuthModal({ turnstileSiteKey: propSiteKey }: { turnstileSiteKey?
                   PocketLog
                 </span>
                 <span className="text-xs font-medium text-[var(--auth-brand-ink-muted)] block">
-                  Track daily. Spend clearly.
+                  Every rupee, accounted for.
                 </span>
               </div>
             </div>
@@ -525,7 +525,7 @@ export function AuthModal({ turnstileSiteKey: propSiteKey }: { turnstileSiteKey?
             <div className="hidden md:flex lg:hidden flex-col items-start gap-1 pr-14 mb-5 pb-3.5 border-b border-line">
               <BrandLogo variant="full" surface="auto" size="md" alt="PocketLog" className="h-7 w-auto" />
               <span className="text-xs font-medium text-ink-3">
-                Track daily. Spend clearly.
+                Every rupee, accounted for.
               </span>
             </div>
 
@@ -966,7 +966,7 @@ export function AuthModal({ turnstileSiteKey: propSiteKey }: { turnstileSiteKey?
         aria-label="Website Footer"
         className="w-full max-w-[960px] mx-auto pt-3 pb-1 mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-3 shrink-0 border-t border-line"
       >
-        <span className="font-medium text-ink-2">PocketLog · Track daily. Spend clearly.</span>
+        <span className="font-medium text-ink-2">PocketLog · Every rupee, accounted for.</span>
         <nav aria-label="Legal and Info Links" className="flex flex-wrap items-center justify-center gap-5">
           <a
             href="/landing"

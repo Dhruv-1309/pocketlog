@@ -1,4 +1,4 @@
-# Multi-stage production build for @moneytracker/api
+# Multi-stage production build for @pocketlog/api
 FROM node:22-alpine AS builder
 
 WORKDIR /app

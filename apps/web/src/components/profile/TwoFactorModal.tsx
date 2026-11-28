@@ -16,7 +16,7 @@ import {
   generateRecoveryCodes,
   generateTotpUri,
   verifyTotpCode,
-} from '@moneytracker/shared';
+} from '@pocketlog/shared';
 
 export interface TwoFactorModalProps {
   isOpen: boolean;

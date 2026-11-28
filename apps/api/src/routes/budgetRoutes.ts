@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { budgetRepository } from '../repositories/budgetRepository.js';
 import { authMiddleware } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
-import { BudgetGoalSchema } from '@moneytracker/shared';
+import { BudgetGoalSchema } from '@pocketlog/shared';
 
 export const budgetRouter = Router();
 

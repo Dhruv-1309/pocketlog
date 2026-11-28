@@ -1,5 +1,5 @@
 import type { ActivityLogItem, Transaction } from '../types';
-import { calculateTrashDaysRemaining, TRASH_RETENTION_DAYS } from '@moneytracker/shared';
+import { calculateTrashDaysRemaining, TRASH_RETENTION_DAYS } from '@pocketlog/shared';
 
 export const STORAGE_KEY_HISTORY = 'moneytracker_activity_history_v1';
 export const STORAGE_KEY_TRASH = 'moneytracker_trash_v1';

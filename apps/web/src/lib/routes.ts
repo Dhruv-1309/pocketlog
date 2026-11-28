@@ -95,6 +95,10 @@ export function resolveAppRoute(pathname: string, hash: string): AppRoute {
     return null;
   }
 
+  if (cleanPath === '/settings' || cleanHash === 'settings') {
+    return null;
+  }
+
   // Check if it matches an internal application tab (e.g. /transactions, /autopay, etc.)
   const tabFromPath = cleanPath.replace(/^\/+/, '').split('?')[0];
   if (isValidNavTab(tabFromPath) || isValidNavTab(cleanHash)) {
@@ -102,6 +106,30 @@ export function resolveAppRoute(pathname: string, hash: string): AppRoute {
   }
 
   return 'not-found';
+}
+
+export function isSettingsRoute(pathname: string, hash: string, search: string = ''): boolean {
+  const cleanPath = pathname.replace(/\/+$/, '') || '/';
+  const cleanHash = hash.replace(/^#\/?/, '').split('?')[0];
+  if (cleanPath === '/settings' || cleanHash === 'settings') {
+    return true;
+  }
+  if (search) {
+    try {
+      const searchStr = search.startsWith('?') ? search.slice(1) : search;
+      const params = new URLSearchParams(searchStr);
+      const redirectParam = params.get('redirect') || params.get('tab');
+      if (redirectParam && isSafeRelativeRedirect(redirectParam)) {
+        const cleanParam = redirectParam.replace(/^\/+/, '').replace(/^#\/?/, '').split('?')[0];
+        if (cleanParam === 'settings') {
+          return true;
+        }
+      }
+    } catch {
+      // ignore malformed query string
+    }
+  }
+  return false;
 }
 
 export function isLoginRoute(pathname: string, hash: string): boolean {

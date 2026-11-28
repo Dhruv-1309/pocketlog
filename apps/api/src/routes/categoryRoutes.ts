@@ -8,7 +8,7 @@ import {
   RenameCategorySchema,
   RenameCategoryByNameSchema,
   DeleteCategoryByNameSchema,
-} from '@moneytracker/shared';
+} from '@pocketlog/shared';
 
 const IdParamSchema = z.object({
   id: z.string().uuid('Invalid category ID format'),

@@ -1,216 +1,139 @@
+<div align="center">
+
+<img src="apps/web/src/assets/brand/pocketlog-favicon.svg" width="72" height="72" alt="PocketLog Logo" />
+
 # PocketLog
 
-A professional, privacy-first personal finance management platform engineered with an offline-first client architecture, exact integer financial arithmetic, recurring autopay orchestration, and statistical spending anomaly detection.
+**Every rupee, accounted for.**
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-digital--spending--tracker.vercel.app-0E2A1F?style=for-the-badge&logo=vercel&logoColor=white)](https://digital-spending-tracker.vercel.app/)
+[![Repository](https://img.shields.io/badge/GitHub-Dhruv--1309%2Fpocketlog-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dhruv-1309/pocketlog)
+
+A privacy-first personal finance tracker built as an offline-first TypeScript monorepo—no bank logins, no SMS scraping, and exact integer-paise accounting.
+
+</div>
 
 ---
 
-## 1. System Architecture
+<p align="center">
+  <img src="docs/screenshots/dashboard-dark.png" alt="PocketLog Dashboard in Dark Mode" width="100%" />
+</p>
 
-PocketLog is organized as an enterprise-grade TypeScript monorepo utilizing npm workspaces:
+## Screenshots
 
-```mermaid
-flowchart TD
-    subgraph Client["Frontend Client (apps/web)"]
-        UI["React 19 + TailwindCSS SPA"]
-        Context["TrackerContext (Optimistic State)"]
-        Queue["IndexedDB Offline Sync Queue"]
-        UI --> Context
-        Context <--> Queue
-    end
-
-    subgraph Shared["Shared Logic (packages/shared)"]
-        Math["Paise Integer Math Engine"]
-        Schemas["Zod Validation Schemas"]
-        Analytics["SMA Forecast & Runway Predictor"]
-        AutopayMath["Month Boundary / Leap Year Clamping"]
-    end
-
-    subgraph Backend["Backend API (apps/api)"]
-        Express["Express 5 REST API"]
-        RateLimit["Token-Bucket Rate Limiter"]
-        AuthMiddleware["Firebase JWT Verification"]
-        Prisma["Prisma ORM"]
-        Worker["pg-boss Autopay Scheduler"]
-        Express --> RateLimit --> AuthMiddleware --> Prisma
-        Worker --> Prisma
-    end
-
-    subgraph Data["Data & Identity Layer"]
-        PG[(PostgreSQL 15+ / Neon DB)]
-        FirebaseAuth["Firebase Auth (Identity Toolkit)"]
-    end
-
-    Client -->|HTTPS REST API /api/v1| Backend
-    Client -->|Client-side Token Exchange| FirebaseAuth
-    AuthMiddleware -->|Verify ID Token| FirebaseAuth
-    Client -.->|Pure Calculation Imports| Shared
-    Backend -.->|Validation & Math Imports| Shared
-    Prisma <-->|Connection Pool| PG
-    Worker <-->|Job Queue Tables| PG
-```
-
----
-
-## 2. Monorepo Structure
-
-```text
-├── apps/
-│   ├── api/                     # Express 5 REST API service
-│   │   ├── prisma/              # Prisma database schema and migrations
-│   │   ├── src/
-│   │   │   ├── config/          # Environment variable validation
-│   │   │   ├── middleware/      # Rate limiting, tenant isolation, request logging
-│   │   │   ├── routes/          # API v1 routes (auth, sync, transactions, autopay)
-│   │   │   └── scheduler/       # pg-boss background recurring autopay processor
-│   │   └── test/                # Supertest & Vitest integration test suite
-│   └── web/                     # React 19 Single Page Application
-│       ├── public/              # Static assets, PWA manifest, security headers
-│       ├── src/
-│       │   ├── components/      # Accessible UI components (AppShell, Tabs, Modals)
-│       │   ├── context/         # Centralized state management & cache purging
-│       │   ├── lib/             # Client calculations & export formatters
-│       │   ├── services/        # Firebase Auth client, REST API client, SyncQueue
-│       │   └── test/            # Axe-core a11y tests, component tests, unit tests
-│       └── vercel.json          # Production static routing and CSP security headers
-├── packages/
-│   └── shared/                  # Universal business logic and schemas
-│       ├── src/
-│       │   ├── calculations/    # Integer paise math, budget status, runway, autopay
-│       │   └── schemas/         # Zod schemas for tenant isolation & payload validation
-│       └── test/                # 100% pure boundary test suite
-├── docs/                        # Planning, PRDs, specs, and readiness audits
-│   ├── readiness/               # Master audit checklist, backlog, and scorecards
-│   └── RUNBOOK.md               # DevOps operations, migrations, and disaster recovery
-└── .github/
-    └── workflows/
-        └── ci.yml               # GitHub Actions CI (lint, typecheck, test, build, audit)
-```
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/dashboard-light.png" alt="PocketLog Dashboard in Light Mode" width="100%" />
+      <br />
+      <sub><strong>Dashboard (Light Mode)</strong> — Net balance, budget progress, and weekly activity</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/transactions.png" alt="PocketLog Transactions Ledger" width="100%" />
+      <br />
+      <sub><strong>Transactions Ledger</strong> — Search, type/month filters, and grouped daily entries</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/analytics.png" alt="PocketLog Analytics View" width="100%" />
+      <br />
+      <sub><strong>Analytics &amp; Projections</strong> — Month-end spend pace, category breakdown, and runway</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/autopay.png" alt="PocketLog Recurring Autopay View" width="100%" />
+      <br />
+      <sub><strong>Recurring Autopay</strong> — Active schedules and upcoming 30-day timeline</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/login.png" alt="PocketLog Login Screen" width="100%" />
+      <br />
+      <sub><strong>Privacy-First Login</strong> — Google or email authentication with zero bank aggregators</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/mobile-dashboard.png" alt="PocketLog Mobile Dashboard (390x844)" height="360" />
+      <br />
+      <sub><strong>Mobile Dashboard (390×844)</strong> — Responsive cards with fixed bottom navigation</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 3. Key Core Features & Engineering Principles
+## Key Features
 
-### 3.1 Exact Integer Arithmetic (Paise Precision)
-All monetary calculations are performed in integer **paise** (1 INR = 100 paise) using dedicated integer functions in `packages/shared/src/calculations/paise.ts`. Floating-point binary rounding errors (e.g., `0.1 + 0.2 !== 0.3`) are eliminated. Transactions enforce a strict ₹10,00,00,000 (10 Crore) validation ceiling.
-
-### 3.2 Offline-First Synchronization
-Mutations are applied optimistically to the local UI state and enqueued in an IndexedDB persistent queue (`apps/web/src/services/syncQueue.ts`). When connectivity resumes, operations replay sequentially against the `/api/v1/sync` endpoint with exponential backoff and automatic rollback on non-retryable errors.
-
-### 3.3 Robust Recurring Autopay Engine
-Supports recurring monthly subscriptions with intelligent month boundary and leap year clamping:
-- Schedules set for days 29, 30, or 31 automatically clamp to the last valid day of shorter months (e.g., February 28 or February 29 in leap years).
-- "Last day of month" autopay options compute exact month-end dates across timezone boundaries.
-- Managed by `pg-boss` background job queues in `apps/api/src/scheduler/autopayScheduler.ts`.
-
-### 3.4 Statistical Spending Anomaly Detection
-Detects unusual expenses using category-specific Z-score statistical evaluation:
-$$\text{Z-Score} = \frac{x - \mu}{\sigma}$$
-Expenses exceeding 2 standard deviations ($\sigma > 2$) with at least 3 historical records trigger contextual alerts. Users can approve verified high-value transactions, training the engine to adapt to legitimate spending patterns.
-
-### 3.5 Security Hardening & Zero-Trust Tenant Isolation
-- **CSP & Headers:** Strict Content Security Policy (`frame-ancestors 'none'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Permissions-Policy`).
-- **CSV Injection Protection:** Sanitizes formula prefixes (`=`, `+`, `-`, `@`, `\t`, `\r`) per OWASP CWE-1236 guidelines.
-- **Tenant Isolation:** Enforced via Firebase ID token verification and Prisma queries keyed strictly to the authenticated `userId`.
-- **Rate Limiting:** Token-bucket rate limiter per IP address and authenticated user ID.
-
-### 3.6 Policy on Future-Dated Transactions and Scheduling (CORE-21)
-- **Intra-Month Forward Entries:** Transactions dated between today and the end of the active calendar month are **counted immediately** in the current month's expense totals and budget consumption. In personal budgeting, commitments within the billing cycle represent earmarked capital; counting them immediately prevents overspending before payment dates.
-- **Future-Month Forward Entries:** Transactions dated in future calendar months are saved in the ledger under their future calendar partition and are excluded from active month budget calculations until that month becomes current.
-- **Scheduling vs. Manual Forward Entries:** Repeating commitments (EMIs, SIPs, utilities, subscriptions) should be configured as **Autopay Plans** in the Autopay tab rather than entered manually for upcoming months. Autopay provides month-end clamping (28/29/30/31 days) and guaranteed single-execution idempotency.
-- **Retroactive Past Entries:** Transactions logged with past dates immediately update historical totals, charts, and category statistical baselines without drift.
+- **Exact Integer-Paise Arithmetic** — All monetary math runs in integer paise (`1 INR = 100 paise`) via `packages/shared/src/calculations/paise.ts`, eliminating floating-point drift across ledgers, budgets, and projections (with a `₹10,00,00,000` per-transaction ceiling).
+- **Offline-First Sync** — Edits apply optimistically to UI state and persist in an IndexedDB sync queue (`apps/web/src/services/syncQueue.ts`), replaying sequentially to `/api/v1/sync` with exponential backoff and rollback on non-retryable errors when connectivity returns.
+- **15-Day Persistent Sessions** — Client session lifetime is tracked for 15 days (`apps/web/src/services/session.ts`), preserving deep-linked tabs across login redirects and cleanly expiring stale sessions.
+- **Optional Two-Factor Authentication (2FA)** — TOTP authenticator setup and one-time recovery codes (`apps/web/src/components/profile/TwoFactorModal.tsx`) stored client-side in IndexedDB via opaque hashed keys.
+- **Client-Side Encrypted Backups** — Export and restore full JSON backups encrypted in-browser with **AES-256-GCM** and **PBKDF2-SHA-256** (100,000 iterations) in `packages/shared/src/crypto/encryptedBackup.ts`; passphrases and plaintext never touch the server.
+- **Z-Score Spending Anomaly Detection** — Flags category expenses exceeding 2 standard deviations ($\sigma > 2$) once at least 3 historical records exist, with one-click user approval to adapt future baselines.
+- **Monthly Autopay Clamping** — Recurring schedules on days `29`, `30`, or `31` automatically clamp to the last valid calendar day of shorter months (including Feb `28`/`29` leap years), executed idempotently via `pg-boss`.
 
 ---
 
-## 4. Getting Started
+## Tech Stack
 
-### 4.1 Prerequisites
-- **Node.js:** `>= 20.18.0` (Node 22 LTS recommended)
-- **npm:** `>= 10.0.0`
-- **PostgreSQL:** `15+` (Local Postgres or [Neon](https://neon.tech/) Serverless Postgres)
-- **Firebase Project:** Web app credentials for Firebase Authentication
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend (`apps/web`)** | React 19, TypeScript, Tailwind CSS, Chart.js (`react-chartjs-2`), Motion, Vite |
+| **Backend (`apps/api`)** | Express 5, Prisma ORM, PostgreSQL 15+ (Neon), `pg-boss`, Pino, Zod, Helmet |
+| **Shared (`packages/shared`)** | Pure TypeScript financial math, Zod schemas, Web Crypto AES-256-GCM & TOTP utilities |
+| **Auth & Security** | Firebase Authentication, Cloudflare Turnstile, strict CSP & OWASP CSV-injection sanitization |
+| **Testing & Tooling** | Vitest, Testing Library, Supertest, Playwright, axe-core, ESLint, GitHub Actions CI |
 
-### 4.2 Installation
+---
 
-1. **Clone the repository:**
+## Local Setup
+
+### Prerequisites
+
+- **Node.js** `>= 20.18.0` and **npm** `>= 10.0.0`
+- **PostgreSQL** `15+` (local instance or Neon)
+- **Firebase** project with Web App & Admin SDK credentials
+
+### Installation
+
+1. **Clone the repository and install dependencies:**
    ```bash
    git clone https://github.com/Dhruv-1309/pocketlog.git
    cd pocketlog
-   ```
-
-2. **Install monorepo dependencies:**
-   ```bash
    npm ci
    ```
 
-3. **Configure Environment Variables:**
-
-   **Backend (`apps/api/.env`):**
+2. **Configure environment variables from the `.env.example` templates:**
    ```bash
-   PORT=4000
-   NODE_ENV=development
-   DATABASE_URL="postgresql://user:password@localhost:5432/pocketlog?schema=public"
-   FIREBASE_PROJECT_ID="your-firebase-project-id"
-   ALLOWED_ORIGINS="http://localhost:5173"
-   TURNSTILE_SECRET_KEY="your-turnstile-secret-key"
+   cp .env.example .env
+   cp apps/api/.env.example apps/api/.env
+   cp apps/web/.env.example apps/web/.env
    ```
+   Fill in your local database URL, Firebase credentials, and optional Turnstile keys inside `.env`, `apps/api/.env`, and `apps/web/.env` (`.env` files are gitignored; never commit real secrets).
 
-   **Frontend (`apps/web/.env`):**
-   ```bash
-   VITE_API_URL="http://localhost:4000/api/v1"
-   VITE_FIREBASE_API_KEY="your-api-key"
-   VITE_FIREBASE_AUTH_DOMAIN="your-app.firebaseapp.com"
-   VITE_FIREBASE_PROJECT_ID="your-firebase-project-id"
-   VITE_FIREBASE_STORAGE_BUCKET="your-app.appspot.com"
-   VITE_FIREBASE_MESSAGING_SENDER_ID="your-sender-id"
-   VITE_FIREBASE_APP_ID="your-app-id"
-   VITE_TURNSTILE_SITE_KEY="your-turnstile-site-key"
-   ```
-
-4. **Initialize Database:**
+3. **Generate the Prisma client and apply migrations:**
    ```bash
    npm --workspace=@pocketlog/api run prisma:generate
    npm --workspace=@pocketlog/api run prisma:migrate
    ```
 
-5. **Start Development Servers:**
+4. **Start the backend API and web client in separate terminals:**
    ```bash
-   npm run dev
+   npm run dev:api
+   npm run dev:web
    ```
-   - Frontend UI: `http://localhost:5173`
-   - Backend API: `http://localhost:4000/healthz`
+   - Web App: `http://localhost:5173`
+   - API Health Check: `http://localhost:4000/healthz`
 
----
+### Useful Scripts & Docs
 
-## 5. Development & Testing Scripts
-
-| Command | Purpose |
+| Command | Description |
 | :--- | :--- |
-| `npm run dev` | Runs frontend and backend concurrently in development mode |
-| `npm test` | Executes full Vitest test suite across shared, api, and web workspaces |
-| `npm run build` | Compiles shared library, builds API TypeScript, and bundles Web SPA via Vite |
-| `npm run lint` | Runs ESLint across all workspaces |
-| `npx tsc -b` | Performs strict TypeScript project references check across monorepo |
-| `npm audit --audit-level=critical` | Executes security audit for critical dependency vulnerabilities |
+| `npm test` | Run Vitest suites across `shared`, `api`, and `web` |
+| `npm run lint` | Run ESLint across all workspaces |
+| `npx tsc -b` | Typecheck monorepo TypeScript project references |
+| `npm run build` | Build shared package, API, and production Vite bundle |
 
----
-
-## 6. Testing Philosophy
-
-The codebase enforces strict test coverage and behavior verification:
-- **Unit Testing:** 100% pure mathematical calculations and schema parsing (`packages/shared/test`).
-- **Integration Testing:** Authenticated API routes, rate limiting, and tenant data isolation (`apps/api/test`).
-- **Component & A11y Testing:** React components and axe-core accessibility evaluations (`apps/web/src/test`).
-- **Regression Pre-Commit Gate:** `tsc -b`, `eslint`, full test suite, and production build must pass with zero errors prior to every commit.
-
----
-
-## 7. Documentation & Operations Runbook
-
-- **User Guide & Calculation Manual:** For detailed instructions on tracking transactions, future-dated policies, autopay scheduling, budget limits, and keyboard shortcuts, consult [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md).
-- **Operations & Runbook:** For production deployment instructions, database migration procedures (including migrating legacy Firestore datasets to PostgreSQL), and disaster recovery playbooks, consult [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
-
----
-
-## 8. License
-
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+- **User Guide:** [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md)
+- **Operations Runbook:** [`docs/RUNBOOK.md`](docs/RUNBOOK.md)
+- **License:** [MIT](LICENSE)

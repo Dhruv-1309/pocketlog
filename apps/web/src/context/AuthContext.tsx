@@ -157,38 +157,46 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    // Process Google redirect result if returning from a redirect authentication flow
-    handleRedirectResult()
-      .then((profile) => {
-        if (profile) {
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+
+    void (async () => {
+      // Process Google redirect result before attaching auth state listener so
+      // a fresh redirect sign-in records its session start before expiry checks run.
+      try {
+        const profile = await handleRedirectResult();
+        if (!cancelled && profile) {
           applyAuthenticatedProfile(profile);
           setLoading(false);
         }
-      })
-      .catch((err: unknown) => {
+      } catch (err: unknown) {
         logger.warn('Failed to handle redirect result on mount', err, { action: 'handleRedirectResult' });
-      });
-
-    const unsubscribe = onAuthStateChange((profile) => {
-      if (!profile) {
-        setUser((current) => {
-          if (current?.uid === 'demo_user_visitor') {
-            return current;
-          }
-          return null;
-        });
-        setPending2FAUser(null);
-      } else {
-        applyAuthenticatedProfile(profile);
       }
-      setLoading(false);
-    });
+
+      if (cancelled) return;
+
+      unsubscribe = onAuthStateChange((profile) => {
+        if (!profile) {
+          setUser((current) => {
+            if (current?.uid === 'demo_user_visitor') {
+              return current;
+            }
+            return null;
+          });
+          setPending2FAUser(null);
+        } else {
+          applyAuthenticatedProfile(profile);
+        }
+        setLoading(false);
+      });
+    })();
 
     return () => {
+      cancelled = true;
       if (typeof window !== 'undefined') {
         window.removeEventListener('mt:session-expired', handleApiSessionExpired);
       }
-      unsubscribe();
+      unsubscribe?.();
     };
   }, [applyAuthenticatedProfile, expireSessionToLogin]);
 

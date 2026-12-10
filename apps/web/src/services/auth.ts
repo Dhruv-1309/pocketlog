@@ -217,6 +217,8 @@ export async function signInWithGoogle(): Promise<void> {
     if (err.code === 'auth/popup-blocked' || err.code === 'auth/internal-error') {
       logger.warn('Google sign-in popup failed, attempting fallback to redirect', { code: err.code });
       try {
+        recordSessionStart();
+        setLastAuthMethod('google');
         await signInWithRedirect(auth, provider);
         return;
       } catch (redirectErr: unknown) {

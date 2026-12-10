@@ -4,7 +4,7 @@
  * and seamless fallback to offline.html when network is unreachable.
  */
 
-const CACHE_NAME = 'pocketlog-appshell-v1';
+const CACHE_NAME = 'pocketlog-appshell-v2';
 
 const STATIC_PRECACHE = [
   '/',
@@ -61,9 +61,10 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Never cache API, Firebase Auth, or external cloud telemetry endpoints
+  // Never cache API, Firebase Auth proxy (/__/), or external cloud telemetry endpoints
   if (
     url.pathname.startsWith('/api') ||
+    url.pathname.startsWith('/__/') ||
     url.hostname.includes('firebase') ||
     url.hostname.includes('googleapis') ||
     url.hostname.includes('identitytoolkit') ||
